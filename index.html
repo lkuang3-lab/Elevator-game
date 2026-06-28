@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>19F｜Final Tension Build</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <section id="cinematic" class="cinematic">
+    <div class="grain"></div>
+    <div id="blackout" class="blackout active"></div>
+
+    <div id="cinemaElevator" class="cinema-elevator">
+      <div class="system-panel">
+        <div id="systemFloor" class="system-floor">--</div>
+        <div class="system-line"></div>
+        <div class="system-buttons">
+          <button id="btn17">17</button>
+          <button id="btn18">18</button>
+          <button id="btn19">19</button>
+        </div>
+      </div>
+
+      <div class="person escapee" id="escapeeSilhouette"><span>你</span></div>
+      <div class="person pursuer-silhouette" id="pursuerSilhouette"><span>陌生人</span></div>
+
+      <div class="door-left" id="cinemaDoorLeft"></div>
+      <div class="door-right" id="cinemaDoorRight"></div>
+    </div>
+
+    <div id="broadcastBox" class="broadcast-box">
+      <p class="broadcast-label">SYSTEM BROADCAST</p>
+      <div id="broadcastText" class="broadcast-text">点击屏幕继续</div>
+      <p id="clickHint" class="click-hint">CLICK TO CONTINUE</p>
+    </div>
+
+    <div id="identityScan" class="identity-scan">
+      <div class="identity-card green">
+        <small>PLAYER A</small>
+        <b>逃逸者</b>
+      </div>
+      <div class="identity-card red">
+        <small>PLAYER B</small>
+        <b>追击者</b>
+      </div>
+    </div>
+
+    <button id="skipCinema" class="skip-cinema">跳过序章</button>
+  </section>
+
+  <div id="app" class="hidden-app">
+    <header class="header">
+      <div>
+        <h1>19F</h1>
+        <p>Only one leaves. Predict first.</p>
+      </div>
+      <div class="tag">Final Tension Build</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls">
+        <h2>策略</h2>
+        <p class="intro">
+          本轮游戏仅允许一名参与者存活。<br>
+          你是逃逸者。陌生人是追击者。<br>
+          19楼无法取消。
+        </p>
+
+        <h3>中途停靠</h3>
+        <label><input type="checkbox" id="press17"> 额外按 17 楼</label>
+        <label><input type="checkbox" id="press18"> 额外按 18 楼</label>
+
+        <h3>17楼开门后</h3>
+        <label><input name="exit17" value="stay" type="radio" checked> 留在电梯</label>
+        <label><input name="exit17" value="leave" type="radio"> 离开电梯</label>
+
+        <h3>18楼开门后</h3>
+        <label><input name="exit18" value="stay" type="radio" checked> 留在电梯</label>
+        <label><input name="exit18" value="leave" type="radio"> 离开电梯</label>
+
+        <h3>19楼开门后</h3>
+        <label><input name="exit19" value="stay" type="radio" checked> 留在电梯</label>
+        <label><input name="exit19" value="leave" type="radio"> 走出电梯</label>
+
+        <h3>AI</h3>
+        <select id="aiMode">
+          <option value="balanced">Balanced：偏好18楼信息点</option>
+          <option value="aggressive">Aggressive：更常冲19</option>
+          <option value="adaptive">Adaptive：学习你的历史</option>
+          <option value="chaos">Chaos：存在误判</option>
+        </select>
+
+        <h3>时间参数</h3>
+        <div class="param"><span>电梯一层</span><input id="elevatorSec" value="5" type="number" min="1" max="20"><span>s</span></div>
+        <div class="param"><span>追击一层</span><input id="runnerSec" value="4" type="number" min="1" max="20"><span>s</span></div>
+        <div class="param"><span>开门窗口</span><input id="doorSec" value="3" type="number" min="1" max="20"><span>s</span></div>
+        <div class="param"><span>18楼观察</span><input id="observeSec" value="2" type="number" min="0" max="20"><span>s</span></div>
+
+        <button id="startBtn">开始推演</button>
+        <button id="replayBtn" class="secondary" disabled>Replay</button>
+        <button id="resetBtn" class="ghost">清空AI记忆</button>
+      </section>
+
+      <section class="panel stage">
+        <div class="screen">
+          <div class="floor f19"><span>19F</span></div>
+          <div class="floor f18"><span>18F</span></div>
+          <div class="floor f17"><span>17F</span></div>
+
+          <div class="lane elevatorLane">ELEVATOR</div>
+          <div class="lane stairLane">STAIRS</div>
+
+          <div id="elevator" class="elevator"><div id="door" class="door">17</div></div>
+          <div id="player" class="player">E</div>
+          <div id="pursuer" class="pursuer">P</div>
+        </div>
+
+        <div class="hud">
+          <div><span>暴露度</span><div class="bar"><i id="exposureBar"></i></div></div>
+          <div><span>确定度</span><div class="bar warn"><i id="certaintyBar"></i></div></div>
+          <div class="memory"><b>AI记忆</b><p id="memoryText">暂无历史。</p></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Timeline</h2>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Result</h2>
+        <div id="result" class="result">等待开始</div>
+        <pre id="analysis" class="analysis"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
